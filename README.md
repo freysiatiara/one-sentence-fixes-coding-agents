@@ -1,4 +1,4 @@
-# freysiatiara/one-sentence-fixes-coding-agents
+# one-sentence-fixes-coding-agents
 
 A tiny program that writes one system prompt line for AI coding agents, targeting a real failure mode: hallucinated API calls written from memory instead of checked against the real library.
 
