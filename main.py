@@ -30,7 +30,23 @@ def resolve_output_path():
     return os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.txt")
 
 
+def validate_entry(text):
+    """Guard the entry before any write: must be valid UTF-8, non-empty,
+    and 1-200 characters. Fails loudly (non-zero exit) otherwise."""
+    try:
+        text.encode("utf-8")
+    except UnicodeEncodeError as exc:
+        raise SystemExit(f"entry is not valid UTF-8: {exc}")
+    stripped = text.strip()
+    if not stripped:
+        raise SystemExit("entry must not be empty")
+    if not 1 <= len(text) <= 200:
+        raise SystemExit(f"entry must be 1-200 characters, got {len(text)}")
+    return text
+
+
 def main():
+    validate_entry(SENTENCE)
     path = resolve_output_path()
     directory = os.path.dirname(path)
     if directory:
